@@ -67,8 +67,8 @@ kubectl create secret generic backend-credentials --from-literal=BACKEND_TOKEN=Y
 2. Ensure VNC password secrets exist (manifests already include example secrets). If you want to create/replace:
 
 ```bash
-kubectl create secret generic python-watchlist-secret --from-literal=VNC_PASSWORD=87ranger
-kubectl create secret generic cpp-stock-ui-secret --from-literal=VNC_PASSWORD=87ranger
+kubectl create secret generic python-watchlist-secret --from-literal=VNC_PASSWORD="$VNC_PASSWORD"
+kubectl create secret generic cpp-stock-ui-secret --from-literal=VNC_PASSWORD="$VNC_PASSWORD"
 ```
 
 3. Apply manifests (these reference images under `cliske01`):

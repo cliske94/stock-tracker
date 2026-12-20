@@ -67,7 +67,7 @@ services:
     environment:
       - DISPLAY=:1
       - PYTHONUNBUFFERED=1
-      - VNC_PASSWORD=${VNC_PASSWORD:-87ranger}
+      - VNC_PASSWORD=${VNC_PASSWORD:?Set VNC_PASSWORD in .env (see .env.example)}
     command: sh -c "chmod +x /app/start.sh && /app/start.sh"
     stdin_open: true
     tty: true
@@ -94,7 +94,7 @@ services:
       - ./cpp_stock_ui/stock_ui:/opt/stock_ui:ro
     environment:
       - DISPLAY=:1
-      - VNC_PASSWORD=${VNC_PASSWORD:-87ranger}
+      - VNC_PASSWORD=${VNC_PASSWORD:?Set VNC_PASSWORD in .env (see .env.example)}
     command: sh -c "chmod +x /opt/start.sh && /opt/start.sh"
     stdin_open: true
     tty: true
