@@ -2,9 +2,18 @@ import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-SECRET_KEY = 'change-me-for-production'
-DEBUG = True
-ALLOWED_HOSTS = ['*']
+# Debug is off unless DJANGO_DEBUG=1 (docker-compose sets it for local dev).
+DEBUG = os.environ.get('DJANGO_DEBUG', '0') == '1'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or (
+    'insecure-local-dev-key' if DEBUG else None
+)
+if not SECRET_KEY:
+    raise RuntimeError('Set DJANGO_SECRET_KEY when DJANGO_DEBUG is not 1')
+ALLOWED_HOSTS = [
+    h.strip()
+    for h in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+    if h.strip()
+]
 
 INSTALLED_APPS = [
     'django.contrib.staticfiles',
