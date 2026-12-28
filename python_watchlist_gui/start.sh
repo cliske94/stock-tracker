@@ -55,7 +55,8 @@ if [ -n "${VNC_PASSWORD:-}" ]; then
 elif [ -f /root/.vnc/passwd ]; then
   x11vnc -forever -usepw -display :1 -shared -rfbport 5901 &
 else
-  x11vnc -forever -display :1 -shared -rfbport 5901 &
+  echo "VNC_PASSWORD is not set and no /root/.vnc/passwd exists; refusing to start VNC without a password" >&2
+  exit 1
 fi
 
 # Start supervised GUI early (so Tk can initialize while noVNC/websockify

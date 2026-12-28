@@ -22,7 +22,7 @@ services:
     image: spring-hello-world:latest
     container_name: spring_app
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     volumes:
       - ./spring_hello_world/data:/app/data
     restart: unless-stopped
@@ -41,11 +41,12 @@ services:
     image: hello-help-site:latest
     container_name: help_site
     ports:
-      - "8001:8001"
+      - "127.0.0.1:8001:8001"
     volumes:
       - ./django_help:/app
     environment:
       - PYTHONUNBUFFERED=1
+      - DJANGO_DEBUG=1
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:8001/help/health/ || exit 1"]
@@ -79,9 +80,9 @@ services:
       retries: 3
       start_period: 10s
     ports:
-      - "5901:5901"
-      - "6080:6080"
-      - "9090:9090"
+      - "127.0.0.1:5901:5901"
+      - "127.0.0.1:6080:6080"
+      - "127.0.0.1:9090:9090"
 
   cpp_stock_ui:
     build:
@@ -106,7 +107,7 @@ services:
       retries: 3
       start_period: 10s
     ports:
-      - "6082:6082"
+      - "127.0.0.1:6082:6082"
 
   k8s_ui:
     build:
@@ -114,7 +115,7 @@ services:
     image: k8s-architecture-ui:latest
     container_name: k8s_architecture_ui
     ports:
-      - "8088:8088"
+      - "127.0.0.1:8088:8088"
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O- http://localhost:8088/health || exit 1"]
@@ -130,7 +131,7 @@ services:
     image: angular-ui:latest
     container_name: angular_ui
     ports:
-      - "4200:80"
+      - "127.0.0.1:4200:80"
     restart: unless-stopped
     volumes:
       - ./node_k8s_ui/public/k8s_architecture.html:/dist/k8s_architecture.html:ro

@@ -8,6 +8,9 @@ on:
     paths:
       - 'services/finance_tracker/**'
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest

@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main, master ]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -13,20 +16,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.10'
-
+      # Use the runner's system Python with Ubuntu's Tk bindings: the
+      # setup-python builds for this runner image have no tkinter module.
       - name: Install system deps
-        run: sudo apt-get update && sudo apt-get install -y xvfb tk
+        run: sudo apt-get update && sudo apt-get install -y xvfb python3-tk python3-venv
 
       - name: Create venv and install deps
         run: |
-          python -m venv .venv
+          /usr/bin/python3 -m venv .venv
           .venv/bin/python -m pip install --upgrade pip
           .venv/bin/pip install -r python_watchlist_gui/requirements.txt
 
       - name: Run tests under Xvfb
         run: |
-          xvfb-run -s "-screen 0 1280x720x24" .venv/bin/pytest -q python_watchlist_gui/tests
+          xvfb-run -s "-screen 0 1280x720x24" .venv/bin/python -m pytest -q python_watchlist_gui/tests

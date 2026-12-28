@@ -6,18 +6,18 @@ services:
     volumes:
       - mongo-data:/data/db
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
 
   finance:
     build: .
     environment:
       - MONGO_URI=mongodb://mongo:27017/finance
-      - SESSION_SECRET=change-me
+      - SESSION_SECRET=${SESSION_SECRET:?Set SESSION_SECRET in .env}
       - PORT=4000
       - NODE_ENV=production
       - FRONTEND_ORIGIN=http://localhost:4000
     ports:
-      - "4000:4000"
+      - "127.0.0.1:4000:4000"
     restart: unless-stopped
     depends_on:
       - mongo

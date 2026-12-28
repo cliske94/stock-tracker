@@ -84,6 +84,9 @@ def test_remove_ticker_inline_falls_back_to_ticker(tk_root):
 
 def test_poll_queue_updates_tree(tk_root):
     g = gui_module.WatchlistGUI(tk_root)
+    # the GUI drops live updates until the initial watchlist fetch has
+    # finished; simulate that fetch having succeeded
+    g.allow_populate = True
     # push a price update into the shared queue used by the module
     gui_module.q.put({'id': '99', 'ticker': 'XYZ', 'price': 9.99, 'timestamp': 1000})
 

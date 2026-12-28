@@ -20,7 +20,8 @@ if [ -n "${VNC_PASSWORD:-}" ]; then
   x11vnc -storepasswd "$VNC_PASSWORD" /root/.vnc/passwd
   VNC_PASS_ARGS="-usepw"
 else
-  VNC_PASS_ARGS="-nopw"
+  echo "VNC_PASSWORD is not set; refusing to start VNC without a password" >&2
+  exit 1
 fi
 
 # Start Xvfb

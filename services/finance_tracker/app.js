@@ -15,6 +15,12 @@ const swaggerUi = require('swagger-ui-express');
 const openapi = require('./openapi.json');
 
 const PORT = process.env.PORT || 4000;
+// Session secret: required in production; a random per-process value in development.
+const SESSION_SECRET = process.env.SESSION_SECRET ||
+  (process.env.NODE_ENV === 'production' ? null : require('crypto').randomBytes(32).toString('hex'));
+if (!SESSION_SECRET) {
+  throw new Error('SESSION_SECRET must be set when NODE_ENV=production');
+}
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/finance';
 
 async function main() {
@@ -65,7 +71,7 @@ async function main() {
 
   app.use(session({
     name: 'finance.sid',
-    secret: process.env.SESSION_SECRET || 'replace_me',
+    secret: SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     rolling: true,
