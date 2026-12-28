@@ -37,3 +37,9 @@ __pycache__/
 # OS files
 .DS_Store
 django_help/.venv/
+
+# Security cleanup: never commit these again
+docs/secrets_scan_report.md
+**/token.txt
+**/.venv/
+**/data/*.db
